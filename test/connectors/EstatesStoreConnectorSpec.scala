@@ -20,7 +20,7 @@ import base.SpecBase
 import com.github.tomakehurst.wiremock.client.WireMock.{okJson, urlEqualTo, _}
 import org.scalatest.concurrent.{IntegrationPatience, ScalaFutures}
 import play.api.libs.json.Json
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.HeaderCarrier
 import utils.WireMockHelper
 
@@ -28,7 +28,7 @@ import scala.concurrent.ExecutionContext
 
 class EstatesStoreConnectorSpec extends SpecBase with ScalaFutures with IntegrationPatience with WireMockHelper {
 
-  implicit lazy val hc: HeaderCarrier = HeaderCarrier()
+  given hc: HeaderCarrier = HeaderCarrier()
 
   "estates store connector" must {
 
@@ -42,7 +42,7 @@ class EstatesStoreConnectorSpec extends SpecBase with ScalaFutures with Integrat
         )
         .build()
 
-      implicit def ec: ExecutionContext = application.injector.instanceOf[ExecutionContext]
+      given ec: ExecutionContext = application.injector.instanceOf[ExecutionContext]
 
       val connector = application.injector.instanceOf[EstatesStoreConnector]
 

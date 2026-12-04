@@ -19,7 +19,7 @@ package navigation
 import controllers.{routes => rts}
 import javax.inject.Inject
 import models.{CYMinus1TaxYear, CYMinus2TaxYear, CYMinus3TaxYear, CYMinus4TaxYear, Mode, NormalMode, UserAnswers}
-import pages._
+import pages.*
 import play.api.mvc.Call
 
 class TaxLiabilityNavigator @Inject() () extends Navigator {

@@ -20,14 +20,14 @@ import com.google.inject.Inject
 import models.{
   CYMinus1TaxYear, CYMinus2TaxYear, CYMinus3TaxYear, CYMinus4TaxYear, NormalMode, TaxYear, TaxYearRange, UserAnswers
 }
-import pages._
+import pages.*
 import play.api.i18n.Messages
 import play.twirl.api.HtmlFormat
 import viewmodels.{AnswerRow, AnswerSection}
 
 class CheckYourAnswersHelper @Inject() (answerRowConverter: AnswerRowConverter, taxYearRange: TaxYearRange) {
 
-  def earlierThan4YearsAnswers(userAnswers: UserAnswers)(implicit messages: Messages): Option[AnswerSection] = {
+  def earlierThan4YearsAnswers(userAnswers: UserAnswers)(using messages: Messages): Option[AnswerSection] = {
     val bound = answerRowConverter.bind(userAnswers)
 
     val date = taxYearRange.yearAtStart(CYMinus4TaxYear)
@@ -53,7 +53,7 @@ class CheckYourAnswersHelper @Inject() (answerRowConverter: AnswerRowConverter, 
     }
   }
 
-  def earlierThan3YearsAnswers(userAnswers: UserAnswers)(implicit messages: Messages): Option[AnswerSection] = {
+  def earlierThan3YearsAnswers(userAnswers: UserAnswers)(using messages: Messages): Option[AnswerSection] = {
     val bound = answerRowConverter.bind(userAnswers)
 
     val date = taxYearRange.yearAtStart(CYMinus3TaxYear)
@@ -79,7 +79,7 @@ class CheckYourAnswersHelper @Inject() (answerRowConverter: AnswerRowConverter, 
     }
   }
 
-  def cyMinusTaxYearAnswers(userAnswers: UserAnswers, taxYear: TaxYear)(implicit
+  def cyMinusTaxYearAnswers(userAnswers: UserAnswers, taxYear: TaxYear)(using
     messages: Messages
   ): Option[AnswerSection] = {
     val bound = answerRowConverter.bind(userAnswers)

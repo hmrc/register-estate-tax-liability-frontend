@@ -25,7 +25,7 @@ import org.mockito.Mockito
 import org.mockito.Mockito.when
 import pages.DidDeclareTaxToHMRCYesNoPage
 import play.api.inject.bind
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse}
 import uk.gov.hmrc.time.TaxYear
 
@@ -33,7 +33,7 @@ import scala.concurrent.Future
 
 class TaxLiabilityServiceSpec extends SpecBase {
 
-  implicit lazy val hc: HeaderCarrier = HeaderCarrier()
+  given hc: HeaderCarrier = HeaderCarrier()
 
   val cyTaxYear: LocalDate = TaxYear.current.starts
 

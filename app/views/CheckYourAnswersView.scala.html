@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.routes._
+@import controllers.routes.*
 @import utils.SectionFormatter.formatSections
 @import viewmodels.{AnswerSection, RepeaterAnswerSection, Section}
 @import views.html.components.{Heading, SubmitButton}
@@ -28,7 +28,7 @@
 )
 
 
-@(answerSections: Seq[Section])(implicit request: Request[_], messages: Messages)
+@(answerSections: Seq[Section])(using request: Request[?], messages: Messages)
 
 @main_template(
     title = messages("checkYourAnswers.title"),

@@ -27,10 +27,10 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class EstatesStoreConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig) {
 
-  implicit def httpResponse: HttpReads[HttpResponse] =
-    throwOnFailure(readEitherOf[HttpResponse](Implicits.readRaw))
+  given httpResponse: HttpReads[HttpResponse] =
+    throwOnFailure(readEitherOf[HttpResponse](usings.readRaw))
 
-  def setTaskComplete()(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[HttpResponse] = {
+  def setTaskComplete()(using hc: HeaderCarrier, ec: ExecutionContext): Future[HttpResponse] = {
     val registerTasksUrl = s"${config.estatesStoreUrl}/estates-store/register/tasks/tax-liability"
     http.post(url"$registerTasksUrl").execute[HttpResponse]
   }

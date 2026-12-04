@@ -23,7 +23,7 @@ import org.mockito.Mockito
 import org.mockito.Mockito.when
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TaxLiabilityService
 import uk.gov.hmrc.http.HttpResponse
 import views.html.CheckYourAnswersView

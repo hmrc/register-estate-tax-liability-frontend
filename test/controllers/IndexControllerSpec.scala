@@ -25,7 +25,7 @@ import org.mockito.Mockito.{times, verify, when}
 import pages.DateOfDeathPage
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import models.TaxLiabilityYear
 import services.{LocalDateService, TaxLiabilityService}
 import uk.gov.hmrc.time.TaxYear

@@ -39,7 +39,7 @@ class CYMinusOneLiabilityController @Inject() (
   sessionRepository: SessionRepository,
   view: CYMinusOneYesNoView,
   taxYearRange: TaxYearRange
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   def form(ranges: Seq[String]) = formProvider.withPrefix("cyMinusOneYesNo.liability", ranges)

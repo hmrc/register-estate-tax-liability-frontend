@@ -17,7 +17,7 @@
 package forms.behaviours
 
 import forms.FormSpec
-import models._
+import models.*
 import org.scalatest.matchers.should.Matchers.convertToAnyShouldWrapper
 import play.api.data.Form
 

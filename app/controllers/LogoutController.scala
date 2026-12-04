@@ -35,7 +35,7 @@ class LogoutController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   identify: IdentifierAction,
   auditConnector: AuditConnector
-)(implicit val ec: ExecutionContext)
+)(using val ec: ExecutionContext)
     extends FrontendBaseController with Logging {
 
   def logout: Action[AnyContent] = identify { request =>

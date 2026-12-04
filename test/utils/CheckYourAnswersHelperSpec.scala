@@ -19,7 +19,7 @@ package utils
 import base.SpecBase
 import controllers.routes
 import models.{CYMinus1TaxYear, CYMinus2TaxYear, CYMinus3TaxYear, CYMinus4TaxYear, NormalMode, TaxYearRange}
-import pages._
+import pages.*
 import play.twirl.api.Html
 import uk.gov.hmrc.play.language.LanguageUtils
 import viewmodels.{AnswerRow, AnswerSection}

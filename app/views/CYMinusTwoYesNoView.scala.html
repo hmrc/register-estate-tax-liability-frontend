@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.routes._
+@import controllers.routes.*
 @import views.html.components.{Heading, ErrorSummary, InputYesNo, SubmitButton}
 
 @this(
@@ -26,7 +26,7 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_], taxYear: String, mode: Mode)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], taxYear: String, mode: Mode)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("cyMinusTwoYesNo.liability.title", taxYear)}",

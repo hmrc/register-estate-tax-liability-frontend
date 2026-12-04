@@ -39,7 +39,7 @@ class DidDeclareTaxToHMRCController @Inject() (
   sessionRepository: SessionRepository,
   view: DidDeclareTaxToHMRCYesNoView,
   taxYearRange: TaxYearRange
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   def form(ranges: Seq[String]) = formProvider.withPrefix("didDeclareToHMRCYesNo", ranges)

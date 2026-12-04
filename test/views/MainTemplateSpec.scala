@@ -19,7 +19,7 @@ package views
 import org.jsoup.nodes.Document
 import views.html.IndexView
 
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 
 class MainTemplateSpec extends ViewSpecBase {
 

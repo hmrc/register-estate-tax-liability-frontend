@@ -15,6 +15,7 @@
  *@
 
 @import views.html.components.{Heading, SubmitButton}
+@import controllers._
 
 @this(
     main_template: MainTemplate,
@@ -23,7 +24,7 @@
     submitButton: SubmitButton
 )
 
-@()(implicit request: Request[_], messages: Messages)
+@()(using request: Request[?], messages: Messages)
 
 @main_template(
     title = messages("session_expired.title"),
