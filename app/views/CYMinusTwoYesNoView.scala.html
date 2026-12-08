@@ -33,7 +33,7 @@
     showBackLink = true
 ) {
 
-    @formHelper(action = CYMinusTwoLiabilityController.onSubmit(mode), Symbol("autoComplete") -> "off") {
+    @formHelper(action = controllers.routes.CYMinusTwoLiabilityController.onSubmit(mode), Symbol("autoComplete") -> "off") {
 
         @errorSummary(form.errors)
 

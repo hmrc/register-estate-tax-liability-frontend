@@ -35,7 +35,7 @@
     showBackLink = true
 ) {
 
-    @formHelper(action = DidDeclareTaxToHMRCController.onSubmit(mode, taxYear), Symbol("autoComplete") -> "off") {
+    @formHelper(action = controllers.routes.DidDeclareTaxToHMRCController.onSubmit(mode, taxYear), Symbol("autoComplete") -> "off") {
 
         @errorSummary(form.errors)
 

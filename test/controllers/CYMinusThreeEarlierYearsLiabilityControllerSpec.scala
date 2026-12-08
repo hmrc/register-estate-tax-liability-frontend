@@ -40,10 +40,10 @@ class CYMinusThreeEarlierYearsLiabilityControllerSpec extends SpecBase {
 
   val taxYear: String = TaxYear.current.back(3).startYear.toString
 
-  lazy val cyMinusThreeEarlierYearsLiabilityControllerRoute =
+  lazy val cyMinusThreeEarlierYearsLiabilityControllerRoute: String =
     routes.CYMinusThreeEarlierYearsLiabilityController.onPageLoad(NormalMode).url
 
-  lazy val submitRoute = routes.CYMinusThreeEarlierYearsLiabilityController.onSubmit(NormalMode)
+  lazy val submitRoute: Call = routes.CYMinusThreeEarlierYearsLiabilityController.onSubmit(NormalMode)
 
   "CYMinusThreeEarlierYearsLiability Controller" must {
 
@@ -60,7 +60,7 @@ class CYMinusThreeEarlierYearsLiabilityControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(taxYear, NormalMode, submitRoute)(request, messages).toString
+        view(taxYear, NormalMode, submitRoute)(using request, messages).toString
 
       application.stop()
     }
@@ -80,7 +80,7 @@ class CYMinusThreeEarlierYearsLiabilityControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(taxYear, NormalMode, submitRoute)(request, messages).toString
+        view(taxYear, NormalMode, submitRoute)(using request, messages).toString
 
       application.stop()
     }
@@ -89,7 +89,7 @@ class CYMinusThreeEarlierYearsLiabilityControllerSpec extends SpecBase {
 
       val mockPlaybackRepository = Mockito.mock(classOf[SessionRepository])
 
-      when(mockPlaybackRepository.set(any())) thenReturn Future.successful(true)
+      when(mockPlaybackRepository.set(any())).thenReturn(Future.successful(true))
 
       val application =
         applicationBuilder(userAnswers = Some(emptyUserAnswers))

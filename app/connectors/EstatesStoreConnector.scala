@@ -28,7 +28,7 @@ import scala.concurrent.{ExecutionContext, Future}
 class EstatesStoreConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig) {
 
   given httpResponse: HttpReads[HttpResponse] =
-    throwOnFailure(readEitherOf[HttpResponse](usings.readRaw))
+    throwOnFailure(readEitherOf[HttpResponse](using Implicits.readRaw))
 
   def setTaskComplete()(using hc: HeaderCarrier, ec: ExecutionContext): Future[HttpResponse] = {
     val registerTasksUrl = s"${config.estatesStoreUrl}/estates-store/register/tasks/tax-liability"

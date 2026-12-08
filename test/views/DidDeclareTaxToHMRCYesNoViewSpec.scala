@@ -34,8 +34,8 @@ class DidDeclareTaxToHMRCYesNoViewSpec extends YesNoViewBehaviours {
 
     val view = viewFor[DidDeclareTaxToHMRCYesNoView](Some(emptyUserAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, CYMinus1TaxYear, "6 April 2019 to 5 April 2020", NormalMode)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, CYMinus1TaxYear, "6 April 2019 to 5 April 2020", NormalMode)(using fakeRequest, messages)
 
     behave like dynamicTitlePage(applyView(form), messageKeyPrefix, "6 April 2019 to 5 April 2020")
 
@@ -44,6 +44,23 @@ class DidDeclareTaxToHMRCYesNoViewSpec extends YesNoViewBehaviours {
     behave like yesNoPage(form, applyView, messageKeyPrefix, Some("6 April 2019 to 5 April 2020"))
 
     behave like pageWithASubmitButton(applyView(form))
+    "render consistently via generated Twirl helper methods" in {
+      val expectedView = applyView(form)
+
+      view.render(
+        form,
+        CYMinus1TaxYear,
+        "6 April 2019 to 5 April 2020",
+        NormalMode,
+        fakeRequest,
+        messages
+      )        mustBe expectedView
+      view.f(form, CYMinus1TaxYear, "6 April 2019 to 5 April 2020", NormalMode)(
+        fakeRequest,
+        messages
+      )        mustBe expectedView
+      view.ref mustBe view
+    }
   }
 
 }

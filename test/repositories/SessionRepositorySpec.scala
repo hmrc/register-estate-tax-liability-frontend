@@ -19,6 +19,7 @@ package repositories
 import base.SpecBase
 import config.FrontendAppConfig
 import models.UserAnswers
+import org.mongodb.scala.SingleObservableFuture
 import org.mongodb.scala.model.Filters
 import org.scalatest.BeforeAndAfterEach
 import pages.CYMinusOneYesNoPage
@@ -73,7 +74,7 @@ class SessionRepositorySpec extends SpecBase with MongoSupport with BeforeAndAft
       repository.set(UserAnswers(userAnswersId, Json.obj("cyMinusOneYesNo" -> true))).futureValue
       repository.set(UserAnswers(userAnswersId, Json.obj("cyMinusOneYesNo" -> false))).futureValue
 
-      repository.collection.countDocuments().toFuture().futureValue mustBe 1
+      repository.collection.countDocuments().toFuture().futureValue.mustBe(1)
 
       repository.get(userAnswersId).futureValue.value.get(CYMinusOneYesNoPage) mustBe Some(false)
     }

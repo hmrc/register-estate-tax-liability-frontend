@@ -38,7 +38,7 @@ class CheckYourAnswersControllerSpec extends SpecBase {
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
 
-      val request = FakeRequest(GET, routes.CheckYourAnswersController.onPageLoad.url)
+      val request = FakeRequest(GET, routes.CheckYourAnswersController.onPageLoad().url)
 
       val result = route(application, request).value
 
@@ -47,7 +47,7 @@ class CheckYourAnswersControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(Nil)(request, messages).toString
+        view(Nil)(using request, messages).toString
 
       application.stop()
     }
@@ -56,7 +56,7 @@ class CheckYourAnswersControllerSpec extends SpecBase {
 
       val application = applicationBuilder(userAnswers = None).build()
 
-      val request = FakeRequest(GET, routes.CheckYourAnswersController.onPageLoad.url)
+      val request = FakeRequest(GET, routes.CheckYourAnswersController.onPageLoad().url)
 
       val result = route(application, request).value
 
@@ -77,16 +77,16 @@ class CheckYourAnswersControllerSpec extends SpecBase {
         .overrides(bind[EstatesStoreConnector].toInstance(mockEstatesStoreConnector))
         .build()
 
-      when(mockService.submitTaxLiability(any())(any()))
+      when(mockService.submitTaxLiability(any())(using any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
 
-      when(mockEstatesStoreConnector.setTaskComplete()(any(), any()))
+      when(mockEstatesStoreConnector.setTaskComplete()(using any(), any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
 
       val controller = application.injector.instanceOf[CheckYourAnswersController]
 
       val request =
-        FakeRequest(POST, routes.CheckYourAnswersController.onSubmit.url)
+        FakeRequest(POST, routes.CheckYourAnswersController.onSubmit().url)
 
       val result = controller.onSubmit().apply(request)
 
@@ -102,7 +102,7 @@ class CheckYourAnswersControllerSpec extends SpecBase {
       val application = applicationBuilder(userAnswers = None).build()
 
       val request =
-        FakeRequest(POST, routes.CheckYourAnswersController.onSubmit.url)
+        FakeRequest(POST, routes.CheckYourAnswersController.onSubmit().url)
 
       val result = route(application, request).value
 

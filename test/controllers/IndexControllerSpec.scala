@@ -68,7 +68,8 @@ class IndexControllerSpec extends SpecBase {
           .overrides(bind[LocalDateService].toInstance(setCurrentDate(dateBeforeDec23rd)))
           .build()
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(initialDateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any()))
+          .thenReturn(Future.successful(initialDateOfDeath))
 
         when(sessionRepository.resetCache(any())).thenReturn(Future.successful(Some(true)))
 
@@ -101,7 +102,7 @@ class IndexControllerSpec extends SpecBase {
 
         val newDateOfDeath = LocalDate.of(cyMinus2TaxYear.getYear, 5, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(newDateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(newDateOfDeath))
 
         when(sessionRepository.resetCache(any())).thenReturn(Future.successful(Some(true)))
 
@@ -132,7 +133,7 @@ class IndexControllerSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus5TaxYear.getYear, 5, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         when(sessionRepository.resetCache(any())).thenReturn(Future.successful(Some(true)))
 
@@ -164,7 +165,7 @@ class IndexControllerSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus4TaxYear.getYear, 5, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         when(sessionRepository.resetCache(any())).thenReturn(Future.successful(Some(true)))
 
@@ -194,7 +195,7 @@ class IndexControllerSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus5TaxYear.getYear, 5, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         when(sessionRepository.resetCache(any())).thenReturn(Future.successful(Some(true)))
 
@@ -227,7 +228,7 @@ class IndexControllerSpec extends SpecBase {
 
           val dateOfDeath = LocalDate.of(cyMinus3TaxYear.getYear, 5, 1)
 
-          when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+          when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
           when(sessionRepository.resetCache(any())).thenReturn(Future.successful(Some(true)))
 
@@ -254,7 +255,7 @@ class IndexControllerSpec extends SpecBase {
 
           val dateOfDeath = LocalDate.of(cyMinus3TaxYear.getYear, 5, 1)
 
-          when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+          when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
           when(sessionRepository.resetCache(any())).thenReturn(Future.successful(Some(true)))
 
@@ -286,7 +287,7 @@ class IndexControllerSpec extends SpecBase {
 
           val dateOfDeath = LocalDate.of(cyMinus2TaxYear.getYear, 5, 1)
 
-          when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+          when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
           when(sessionRepository.resetCache(any())).thenReturn(Future.successful(Some(true)))
 
@@ -313,7 +314,7 @@ class IndexControllerSpec extends SpecBase {
 
           val dateOfDeath = LocalDate.of(cyMinus2TaxYear.getYear, 5, 1)
 
-          when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+          when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
           when(sessionRepository.resetCache(any())).thenReturn(Future.successful(Some(true)))
 
@@ -345,7 +346,7 @@ class IndexControllerSpec extends SpecBase {
 
           val dateOfDeath = LocalDate.of(cyMinus1TaxYear.getYear, 5, 1)
 
-          when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+          when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
           when(sessionRepository.resetCache(any())).thenReturn(Future.successful(Some(true)))
 
@@ -372,7 +373,7 @@ class IndexControllerSpec extends SpecBase {
 
           val dateOfDeath = LocalDate.of(cyMinus1TaxYear.getYear, 5, 1)
 
-          when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+          when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
           when(sessionRepository.resetCache(any())).thenReturn(Future.successful(Some(true)))
 
@@ -398,10 +399,10 @@ class IndexControllerSpec extends SpecBase {
           .overrides(bind[TaxLiabilityService].toInstance(mockTaxLiabilityService))
           .build()
 
-        when(mockTaxLiabilityService.dateOfDeath()(any()))
+        when(mockTaxLiabilityService.dateOfDeath()(using any()))
           .thenReturn(Future.successful(LocalDate.of(cyTaxYear.getYear, 5, 1)))
 
-        when(mockTaxLiabilityService.getFirstYearOfTaxLiability()(any()))
+        when(mockTaxLiabilityService.getFirstYearOfTaxLiability()(using any()))
           .thenReturn(Future.successful(TaxLiabilityYear(TaxYear.current, earlierYears = false)))
 
         when(sessionRepository.resetCache(any())).thenReturn(Future.successful(Some(true)))

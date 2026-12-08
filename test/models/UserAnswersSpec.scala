@@ -94,13 +94,13 @@ class UserAnswersSpec extends SpecBase {
     "round trip through the format Mongo stores it in" in {
       val answers = UserAnswers("id", Json.obj("cyMinusOneYesNo" -> true), instant)
 
-      val json = Json.toJson(answers)(UserAnswers.writes)
+      val json = Json.toJson(answers)(using UserAnswers.writes)
 
-      (json \ "_id").as[String]                                             mustBe "id"
-      (json \ "data").as[JsObject]                                          mustBe Json.obj("cyMinusOneYesNo" -> true)
-      (json \ "lastUpdated").as[Instant](MongoJavatimeFormats.instantReads) mustBe instant
+      (json \ "_id").as[String]                                                   mustBe "id"
+      (json \ "data").as[JsObject]                                                mustBe Json.obj("cyMinusOneYesNo" -> true)
+      (json \ "lastUpdated").as[Instant](using MongoJavatimeFormats.instantReads) mustBe instant
 
-      json.as[UserAnswers](UserAnswers.reads) mustBe answers
+      json.as[UserAnswers](using UserAnswers.reads) mustBe answers
     }
   }
 

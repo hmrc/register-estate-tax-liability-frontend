@@ -35,7 +35,7 @@
     showBackLink = true
 ) {
 
-    @formHelper(action = CheckYourAnswersController.onSubmit, Symbol("autoComplete") -> "off") {
+    @formHelper(action = controllers.routes.CheckYourAnswersController.onSubmit(), Symbol("autoComplete") -> "off") {
 
         @heading("checkYourAnswers.heading")
 

@@ -69,7 +69,7 @@ class TaxLiabilityServiceSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus5TaxYear.getYear, 5, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         val service = application.injector.instanceOf[TaxLiabilityService]
 
@@ -90,7 +90,7 @@ class TaxLiabilityServiceSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus5TaxYear.getYear, 5, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         val service = application.injector.instanceOf[TaxLiabilityService]
 
@@ -114,7 +114,7 @@ class TaxLiabilityServiceSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus5TaxYear.getYear, 5, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         val service = application.injector.instanceOf[TaxLiabilityService]
 
@@ -137,7 +137,7 @@ class TaxLiabilityServiceSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus4TaxYear.getYear, 5, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         val service = application.injector.instanceOf[TaxLiabilityService]
 
@@ -160,7 +160,7 @@ class TaxLiabilityServiceSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus3TaxYear.getYear, 5, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         val service = application.injector.instanceOf[TaxLiabilityService]
 
@@ -181,7 +181,7 @@ class TaxLiabilityServiceSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus3TaxYear.getYear, 5, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         val service = application.injector.instanceOf[TaxLiabilityService]
 
@@ -204,7 +204,7 @@ class TaxLiabilityServiceSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus2TaxYear.getYear, 5, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         val service = application.injector.instanceOf[TaxLiabilityService]
 
@@ -225,7 +225,7 @@ class TaxLiabilityServiceSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus2TaxYear.getYear, 5, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         val service = application.injector.instanceOf[TaxLiabilityService]
 
@@ -248,7 +248,7 @@ class TaxLiabilityServiceSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus1TaxYear.getYear, 5, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         val service = application.injector.instanceOf[TaxLiabilityService]
 
@@ -269,7 +269,7 @@ class TaxLiabilityServiceSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus1TaxYear.getYear, 5, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         val service = application.injector.instanceOf[TaxLiabilityService]
 
@@ -293,7 +293,7 @@ class TaxLiabilityServiceSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus2TaxYear.getYear, 1, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         val service = application.injector.instanceOf[TaxLiabilityService]
 
@@ -312,7 +312,7 @@ class TaxLiabilityServiceSpec extends SpecBase {
 
         val dateOfDeath = LocalDate.of(cyMinus2TaxYear.getYear, 6, 1)
 
-        when(mockEstatesConnector.getDateOfDeath()(any(), any())).thenReturn(Future.successful(dateOfDeath))
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
 
         val service = application.injector.instanceOf[TaxLiabilityService]
 
@@ -332,10 +332,10 @@ class TaxLiabilityServiceSpec extends SpecBase {
         .overrides(bind[EstatesConnector].toInstance(mockEstatesConnector))
         .build()
 
-      when(mockEstatesConnector.resetTaxLiability()(any(), any()))
+      when(mockEstatesConnector.resetTaxLiability()(using any(), any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
 
-      when(mockEstatesConnector.saveTaxConsequence(any())(any(), any()))
+      when(mockEstatesConnector.saveTaxConsequence(any())(using any(), any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
 
       val service = application.injector.instanceOf[TaxLiabilityService]
@@ -366,7 +366,7 @@ class TaxLiabilityServiceSpec extends SpecBase {
         .overrides(bind[EstatesConnector].toInstance(mockEstatesConnector))
         .build()
 
-      when(mockEstatesConnector.resetTaxLiability()(any(), any()))
+      when(mockEstatesConnector.resetTaxLiability()(using any(), any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
 
       val service = application.injector.instanceOf[TaxLiabilityService]

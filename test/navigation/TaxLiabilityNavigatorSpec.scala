@@ -193,7 +193,7 @@ class TaxLiabilityNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks {
 
         navigator
           .nextPage(DidDeclareTaxToHMRCYesNoPage(CYMinus1TaxYear), mode, answers)
-          .mustBe(controllers.routes.CheckYourAnswersController.onPageLoad)
+          .mustBe(controllers.routes.CheckYourAnswersController.onPageLoad())
       }
 
       "CY-1 Liability Yes/No page -> No -> Check your answers" in {
@@ -204,7 +204,7 @@ class TaxLiabilityNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks {
 
         navigator
           .nextPage(CYMinusOneYesNoPage, mode, answers)
-          .mustBe(controllers.routes.CheckYourAnswersController.onPageLoad)
+          .mustBe(controllers.routes.CheckYourAnswersController.onPageLoad())
       }
 
     }

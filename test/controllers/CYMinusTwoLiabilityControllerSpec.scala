@@ -68,8 +68,7 @@ class CYMinusTwoLiabilityControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(formWithArgs, taxYear, NormalMode)(request, messages).toString
-
+        view(formWithArgs, taxYear, NormalMode)(using request, messages).toString
       application.stop()
     }
 
@@ -90,7 +89,7 @@ class CYMinusTwoLiabilityControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(formWithArgs.fill(true), taxYear, NormalMode)(request, messages).toString
+        view(formWithArgs.fill(true), taxYear, NormalMode)(using request, messages).toString
 
       application.stop()
     }
@@ -99,7 +98,7 @@ class CYMinusTwoLiabilityControllerSpec extends SpecBase {
 
       val mockPlaybackRepository = Mockito.mock(classOf[SessionRepository])
 
-      when(mockPlaybackRepository.set(any())) thenReturn Future.successful(true)
+      when(mockPlaybackRepository.set(any())).thenReturn(Future.successful(true))
 
       val application =
         applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -138,7 +137,7 @@ class CYMinusTwoLiabilityControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, taxYear, NormalMode)(request, messages).toString
+        view(boundForm, taxYear, NormalMode)(using request, messages).toString
 
       application.stop()
     }

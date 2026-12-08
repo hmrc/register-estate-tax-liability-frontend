@@ -25,6 +25,7 @@ import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import org.mockito.Mockito
 import pages.DidDeclareTaxToHMRCYesNoPage
+import play.api.data.Form
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
@@ -39,10 +40,10 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
 
   override def onwardRoute = Call("GET", "/foo")
 
-  val formProvider              = new YesNoFormProviderWithArguments()
-  def form(arguments: Seq[Any]) = formProvider.withPrefix("didDeclareToHMRCYesNo", arguments)
+  val formProvider                             = new YesNoFormProviderWithArguments()
+  def form(arguments: Seq[Any]): Form[Boolean] = formProvider.withPrefix("didDeclareToHMRCYesNo", arguments)
 
-  def didDeclareRoute(year: TaxYear) = routes.DidDeclareTaxToHMRCController.onPageLoad(NormalMode, year).url
+  def didDeclareRoute(year: TaxYear): String = routes.DidDeclareTaxToHMRCController.onPageLoad(NormalMode, year).url
 
   val languageUtils: LanguageUtils = injector.instanceOf[LanguageUtils]
   val taxYearRange                 = new TaxYearRange(languageUtils)
@@ -69,7 +70,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(formWithArgs, CYMinus1TaxYear, taxYearRange.toRange(CYMinus1TaxYear), NormalMode)(
+          view(formWithArgs, CYMinus1TaxYear, taxYearRange.toRange(CYMinus1TaxYear), NormalMode)(using
             request,
             messages
           ).toString
@@ -94,7 +95,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(formWithArgs.fill(true), CYMinus1TaxYear, taxYearRange.toRange(CYMinus1TaxYear), NormalMode)(
+          view(formWithArgs.fill(true), CYMinus1TaxYear, taxYearRange.toRange(CYMinus1TaxYear), NormalMode)(using
             request,
             messages
           ).toString
@@ -106,7 +107,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
 
         val mockPlaybackRepository = Mockito.mock(classOf[SessionRepository])
 
-        when(mockPlaybackRepository.set(any())) thenReturn Future.successful(true)
+        when(mockPlaybackRepository.set(any())).thenReturn(Future.successful(true))
 
         val application =
           applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -145,7 +146,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, CYMinus1TaxYear, taxYearRange.toRange(CYMinus1TaxYear), NormalMode)(
+          view(boundForm, CYMinus1TaxYear, taxYearRange.toRange(CYMinus1TaxYear), NormalMode)(using
             request,
             messages
           ).toString
@@ -206,7 +207,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(formWithArgs, CYMinus2TaxYear, taxYearRange.toRange(CYMinus2TaxYear), NormalMode)(
+          view(formWithArgs, CYMinus2TaxYear, taxYearRange.toRange(CYMinus2TaxYear), NormalMode)(using
             request,
             messages
           ).toString
@@ -231,7 +232,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
         val formWithArgs = form(Seq(cyMinus2TaxYearStart, cyMinus2TaxYearEnd))
 
         contentAsString(result) mustEqual
-          view(formWithArgs.fill(true), CYMinus2TaxYear, taxYearRange.toRange(CYMinus2TaxYear), NormalMode)(
+          view(formWithArgs.fill(true), CYMinus2TaxYear, taxYearRange.toRange(CYMinus2TaxYear), NormalMode)(using
             request,
             messages
           ).toString
@@ -243,7 +244,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
 
         val mockPlaybackRepository = Mockito.mock(classOf[SessionRepository])
 
-        when(mockPlaybackRepository.set(any())) thenReturn Future.successful(true)
+        when(mockPlaybackRepository.set(any())).thenReturn(Future.successful(true))
 
         val application =
           applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -282,7 +283,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, CYMinus2TaxYear, taxYearRange.toRange(CYMinus2TaxYear), NormalMode)(
+          view(boundForm, CYMinus2TaxYear, taxYearRange.toRange(CYMinus2TaxYear), NormalMode)(using
             request,
             messages
           ).toString
@@ -343,7 +344,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(formWithArgs, CYMinus3TaxYear, taxYearRange.toRange(CYMinus3TaxYear), NormalMode)(
+          view(formWithArgs, CYMinus3TaxYear, taxYearRange.toRange(CYMinus3TaxYear), NormalMode)(using
             request,
             messages
           ).toString
@@ -368,7 +369,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(formWithArgs.fill(true), CYMinus3TaxYear, taxYearRange.toRange(CYMinus3TaxYear), NormalMode)(
+          view(formWithArgs.fill(true), CYMinus3TaxYear, taxYearRange.toRange(CYMinus3TaxYear), NormalMode)(using
             request,
             messages
           ).toString
@@ -380,7 +381,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
 
         val mockPlaybackRepository = Mockito.mock(classOf[SessionRepository])
 
-        when(mockPlaybackRepository.set(any())) thenReturn Future.successful(true)
+        when(mockPlaybackRepository.set(any())).thenReturn(Future.successful(true))
 
         val application =
           applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -419,7 +420,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, CYMinus3TaxYear, taxYearRange.toRange(CYMinus3TaxYear), NormalMode)(
+          view(boundForm, CYMinus3TaxYear, taxYearRange.toRange(CYMinus3TaxYear), NormalMode)(using
             request,
             messages
           ).toString
@@ -480,7 +481,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(formWithArgs, CYMinus4TaxYear, taxYearRange.toRange(CYMinus4TaxYear), NormalMode)(
+          view(formWithArgs, CYMinus4TaxYear, taxYearRange.toRange(CYMinus4TaxYear), NormalMode)(using
             request,
             messages
           ).toString
@@ -505,7 +506,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(formWithArgs.fill(true), CYMinus4TaxYear, taxYearRange.toRange(CYMinus4TaxYear), NormalMode)(
+          view(formWithArgs.fill(true), CYMinus4TaxYear, taxYearRange.toRange(CYMinus4TaxYear), NormalMode)(using
             request,
             messages
           ).toString
@@ -517,7 +518,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
 
         val mockPlaybackRepository = Mockito.mock(classOf[SessionRepository])
 
-        when(mockPlaybackRepository.set(any())) thenReturn Future.successful(true)
+        when(mockPlaybackRepository.set(any())).thenReturn(Future.successful(true))
 
         val application =
           applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -556,7 +557,7 @@ class DidDeclareTaxToHMRCControllerSpec extends SpecBase {
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, CYMinus4TaxYear, taxYearRange.toRange(CYMinus4TaxYear), NormalMode)(
+          view(boundForm, CYMinus4TaxYear, taxYearRange.toRange(CYMinus4TaxYear), NormalMode)(using
             request,
             messages
           ).toString

@@ -17,7 +17,6 @@
 package models
 
 import java.time.Instant
-
 import pages.*
 import play.api.libs.json.*
 import uk.gov.hmrc.mongo.play.json.formats.MongoJavatimeFormats
@@ -31,7 +30,7 @@ final case class UserAnswers(
 ) {
 
   def get[A](page: QuestionPage[A])(using rds: Reads[A]): Option[A] =
-    Reads.optionNoError(Reads.at(page.path)).reads(data).getOrElse(None)
+    Reads.optionNoError(using Reads.at(page.path)).reads(data).getOrElse(None)
 
   def set[A](page: QuestionPage[A], value: A)(using writes: Writes[A]): Try[UserAnswers] = {
 
@@ -76,7 +75,7 @@ object UserAnswers {
     (
       (__ \ "_id").read[String] and
         (__ \ "data").read[JsObject] and
-        (__ \ "lastUpdated").read(MongoJavatimeFormats.instantReads)
+        (__ \ "lastUpdated").read(using MongoJavatimeFormats.instantReads)
     )(UserAnswers.apply)
   }
 
@@ -87,8 +86,8 @@ object UserAnswers {
     (
       (__ \ "_id").write[String] and
         (__ \ "data").write[JsObject] and
-        (__ \ "lastUpdated").write(MongoJavatimeFormats.instantWrites)
-    )(unlift(UserAnswers.unapply))
+        (__ \ "lastUpdated").write(using MongoJavatimeFormats.instantWrites)
+    )(ua => (ua.id, ua.data, ua.lastUpdated))
   }
 
 }

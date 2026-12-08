@@ -35,8 +35,8 @@ class CYMinusOneLiabilityYesNoViewSpec extends YesNoViewBehaviours {
 
     val view = viewFor[CYMinusOneYesNoView](Some(emptyUserAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, taxYear, NormalMode)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, taxYear, NormalMode)(using fakeRequest, messages)
 
     behave like dynamicTitlePage(applyView(form), messageKeyPrefix, taxYear)
 
@@ -45,6 +45,13 @@ class CYMinusOneLiabilityYesNoViewSpec extends YesNoViewBehaviours {
     behave like yesNoPage(form, applyView, messageKeyPrefix, Some(taxYear))
 
     behave like pageWithASubmitButton(applyView(form))
+    "render consistently via generated Twirl helper methods" in {
+      val expectedView = applyView(form)
+
+      view.render(form, taxYear, NormalMode, fakeRequest, messages) mustBe expectedView
+      view.f(form, taxYear, NormalMode)(fakeRequest, messages)      mustBe expectedView
+      view.ref                                                      mustBe view
+    }
   }
 
 }
