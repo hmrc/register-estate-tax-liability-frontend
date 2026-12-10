@@ -301,6 +301,43 @@ class TaxLiabilityServiceSpec extends SpecBase {
 
         result.futureValue mustEqual TaxYear(cyMinus3TaxYear.getYear)
       }
+      "date of death less than tax year start date in April " in {
+
+        val mockEstatesConnector = Mockito.mock(classOf[EstatesConnector])
+
+        val application = applicationBuilder(userAnswers = None)
+          .overrides(bind[EstatesConnector].toInstance(mockEstatesConnector))
+          .build()
+
+        val dateOfDeath = LocalDate.of(cyMinus2TaxYear.getYear, 4, 1)
+
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
+
+        val service = application.injector.instanceOf[TaxLiabilityService]
+
+        val result = service.getTaxYearOfDeath()
+
+        result.futureValue mustEqual TaxYear(cyMinus3TaxYear.getYear)
+      }
+
+      "date of death less than tax year start date " in {
+
+        val mockEstatesConnector = Mockito.mock(classOf[EstatesConnector])
+
+        val application = applicationBuilder(userAnswers = None)
+          .overrides(bind[EstatesConnector].toInstance(mockEstatesConnector))
+          .build()
+
+        val dateOfDeath = LocalDate.of(cyMinus2TaxYear.getYear, 4, 6)
+
+        when(mockEstatesConnector.getDateOfDeath()(using any(), any())).thenReturn(Future.successful(dateOfDeath))
+
+        val service = application.injector.instanceOf[TaxLiabilityService]
+
+        val result = service.getTaxYearOfDeath()
+
+        result.futureValue mustEqual TaxYear(cyMinus2TaxYear.getYear)
+      }
 
       "date of death is between April 6th and Dec 31st (inclusive)" in {
 
