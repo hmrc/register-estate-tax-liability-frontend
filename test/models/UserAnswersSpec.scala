@@ -17,8 +17,8 @@
 package models
 
 import base.SpecBase
-import pages.{CYMinusOneYesNoPage, DidDeclareTaxToHMRCYesNoPage}
-import play.api.libs.json.{JsNull, JsObject, Json}
+import pages.{CYMinusOneYesNoPage, DidDeclareTaxToHMRCYesNoPage, QuestionPage}
+import play.api.libs.json.{JsNull, JsObject, JsPath, Json, __}
 import uk.gov.hmrc.mongo.play.json.formats.MongoJavatimeFormats
 
 import java.time.Instant
@@ -102,6 +102,25 @@ class UserAnswersSpec extends SpecBase {
 
       json.as[UserAnswers](using UserAnswers.reads) mustBe answers
     }
+    "fail to set an answer when the path cannot be traversed" in {
+      val invalidPathPage = new QuestionPage[Boolean] {
+        override def path: JsPath = __ \ "cyMinusOneYesNo" \ "nested"
+      }
+
+      val answers = emptyUserAnswers.set(CYMinusOneYesNoPage, true).success.value
+      answers.set(invalidPathPage, true).isFailure mustBe true
+    }
+
+    "return unchanged data when removing an answer along an invalid path" in {
+      val invalidPathPage = new QuestionPage[Boolean] {
+        override def path: JsPath = __ \ "cyMinusOneYesNo" \ "nested"
+      }
+
+      val answers = emptyUserAnswers.set(CYMinusOneYesNoPage, true).success.value
+      val result  = answers.remove(invalidPathPage).success.value
+      result.data mustBe answers.data
+    }
+
   }
 
 }

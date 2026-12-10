@@ -19,7 +19,9 @@ package controllers.actions
 import base.SpecBase
 import com.google.inject.Inject
 import controllers.routes
-import play.api.mvc.{Action, AnyContent, BodyParsers, Results}
+import org.mockito.ArgumentMatchers.any
+import play.api.mvc.{Action, AnyContent, AnyContentAsEmpty, BodyParsers, Results}
+import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import uk.gov.hmrc.auth.core.*
 import uk.gov.hmrc.auth.core.authorise.Predicate
@@ -212,6 +214,32 @@ class AuthActionSpec extends SpecBase {
 
         redirectLocation(result) mustBe Some(routes.UnauthorisedController.onPageLoad.url)
       }
+    }
+    "must execute the block and pass an IdentifierRequest when internalId and affinityGroup are retrieved" in {
+      val internalId    = "test-internal-id"
+      val affinityGroup = AffinityGroup.Individual
+
+      val authResponse      = new ~(Some(internalId), Some(affinityGroup))
+      val fakeAuthConnector = new FakeAuthConnector(authResponse)
+      val application       = applicationBuilder(userAnswers = None).build()
+
+      val bodyParsers = application.injector.instanceOf[BodyParsers.Default]
+
+      val authAction = new AuthenticatedIdentifierAction(fakeAuthConnector, frontendAppConfig, bodyParsers)
+
+      val request: FakeRequest[AnyContentAsEmpty.type] = FakeRequest()
+
+      val result = authAction.invokeBlock(
+        request,
+        { identifierRequest =>
+          identifierRequest.identifier    mustBe internalId
+          identifierRequest.affinityGroup mustBe affinityGroup
+          Future.successful(Results.Ok("Success"))
+        }
+      )
+
+      status(result)          mustBe OK
+      contentAsString(result) mustBe "Success"
     }
   }
 

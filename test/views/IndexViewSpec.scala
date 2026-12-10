@@ -21,6 +21,8 @@ import views.html.IndexView
 
 class IndexViewSpec extends ViewBehaviours {
 
+  private val messageKeyPrefix = "index"
+
   "Index view" must {
 
     val application = applicationBuilder().build()
@@ -30,6 +32,22 @@ class IndexViewSpec extends ViewBehaviours {
     val applyView = view.apply()(using fakeRequest, messages)
 
     behave like normalPage(applyView, "index", "guidance")
+
+    "display the expected page content" in {
+
+      val doc = asDocument(applyView)
+
+      assertPageTitleEqualsMessage(doc, s"$messageKeyPrefix.heading")
+
+      assertContainsMessages(doc, s"$messageKeyPrefix.heading")
+    }
+
+    "render the same content via render, f, and ref methods for test coverage" in {
+      view.render(fakeRequest, messages) mustBe applyView
+      view.f()(fakeRequest, messages)    mustBe applyView
+      view.ref                           mustBe view
+    }
+
   }
 
 }

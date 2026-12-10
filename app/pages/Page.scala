@@ -20,9 +20,4 @@ import scala.language.implicitConversions
 
 trait Page
 
-object Page {
-
-  given toString(using page: Page): String =
-    page.toString
-
-}
+object Page {}
