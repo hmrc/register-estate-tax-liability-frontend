@@ -1,8 +1,10 @@
 import play.sbt.routes.RoutesKeys
+import uk.gov.hmrc.DefaultBuildSettings.targetJvm
 
 lazy val appName: String = "register-estate-tax-liability-frontend"
 
-ThisBuild / scalaVersion := "2.13.18"
+ThisBuild / scalaVersion := "3.9.0"
+ThisBuild / targetJvm := "jvm-21"
 ThisBuild / majorVersion := 1
 
 lazy val root = (project in file("."))
@@ -11,23 +13,23 @@ lazy val root = (project in file("."))
   .settings(CodeCoverageSettings())
   .settings(
     name := appName,
-    RoutesKeys.routesImport += "models._",
-    RoutesKeys.routesImport += "models.requests.TaxYearBindable._",
+    RoutesKeys.routesImport += "models.*",
+    RoutesKeys.routesImport += "models.requests.TaxYearBindable.*",
     TwirlKeys.templateImports ++= Seq(
       "play.twirl.api.HtmlFormat",
-      "play.twirl.api.HtmlFormat._",
-      "uk.gov.hmrc.govukfrontend.views.html.components._",
-      "uk.gov.hmrc.hmrcfrontend.views.html.components._",
-      "uk.gov.hmrc.hmrcfrontend.views.html.helpers._",
-      "views.ViewUtils._",
+      "play.twirl.api.HtmlFormat.*",
+      "uk.gov.hmrc.govukfrontend.views.html.components.*",
+      "uk.gov.hmrc.hmrcfrontend.views.html.components.*",
+      "uk.gov.hmrc.hmrcfrontend.views.html.helpers.*",
+      "views.ViewUtils.*",
       "models.Mode",
-      "controllers.routes._"
+      "controllers.routes.*"
     ),
     PlayKeys.playDefaultPort := 8827,
     scalacOptions ++= Seq(
       "-feature",
       "-Wconf:src=routes/.*:s",
-      "-Wconf:cat=unused-imports&src=views/.*:s"
+      "-Wconf:msg=unused import&src=html/.*:s"
     ),
     libraryDependencies ++= AppDependencies()
   )

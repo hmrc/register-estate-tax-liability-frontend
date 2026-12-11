@@ -21,7 +21,7 @@ import play.api.mvc.PathBindable
 
 object TaxYearBindable {
 
-  implicit def pathBindable(implicit intBinder: PathBindable[Int]): PathBindable[TaxYear] = new PathBindable[TaxYear] {
+  given pathBindable(using intBinder: PathBindable[Int]): PathBindable[TaxYear] = new PathBindable[TaxYear] {
     override def bind(key: String, value: String): Either[String, TaxYear] =
       for {
         id      <- intBinder.bind(key, value)

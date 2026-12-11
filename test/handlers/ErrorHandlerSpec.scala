@@ -26,7 +26,7 @@ class ErrorHandlerSpec extends SpecBase {
   private val handler = applicationBuilder().build().injector.instanceOf[ErrorHandler]
 
   private def errorPage(pageTitle: String, heading: String, message: String): Document =
-    Jsoup.parse(handler.standardErrorTemplate(pageTitle, heading, message)(fakeRequest).futureValue.toString)
+    Jsoup.parse(handler.standardErrorTemplate(pageTitle, heading, message)(using fakeRequest).futureValue.toString)
 
   "ErrorHandler" must {
 

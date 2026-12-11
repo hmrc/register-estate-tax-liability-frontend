@@ -17,8 +17,8 @@
 package models
 
 import base.SpecBase
-import pages.{CYMinusOneYesNoPage, DidDeclareTaxToHMRCYesNoPage}
-import play.api.libs.json.{JsNull, JsObject, Json}
+import pages.{CYMinusOneYesNoPage, DidDeclareTaxToHMRCYesNoPage, QuestionPage}
+import play.api.libs.json.{JsNull, JsObject, JsPath, Json, __}
 import uk.gov.hmrc.mongo.play.json.formats.MongoJavatimeFormats
 
 import java.time.Instant
@@ -94,14 +94,33 @@ class UserAnswersSpec extends SpecBase {
     "round trip through the format Mongo stores it in" in {
       val answers = UserAnswers("id", Json.obj("cyMinusOneYesNo" -> true), instant)
 
-      val json = Json.toJson(answers)(UserAnswers.writes)
+      val json = Json.toJson(answers)(using UserAnswers.writes)
 
-      (json \ "_id").as[String]                                             mustBe "id"
-      (json \ "data").as[JsObject]                                          mustBe Json.obj("cyMinusOneYesNo" -> true)
-      (json \ "lastUpdated").as[Instant](MongoJavatimeFormats.instantReads) mustBe instant
+      (json \ "_id").as[String]                                                   mustBe "id"
+      (json \ "data").as[JsObject]                                                mustBe Json.obj("cyMinusOneYesNo" -> true)
+      (json \ "lastUpdated").as[Instant](using MongoJavatimeFormats.instantReads) mustBe instant
 
-      json.as[UserAnswers](UserAnswers.reads) mustBe answers
+      json.as[UserAnswers](using UserAnswers.reads) mustBe answers
     }
+    "fail to set an answer when the path cannot be traversed" in {
+      val invalidPathPage = new QuestionPage[Boolean] {
+        override def path: JsPath = __ \ "cyMinusOneYesNo" \ "nested"
+      }
+
+      val answers = emptyUserAnswers.set(CYMinusOneYesNoPage, true).success.value
+      answers.set(invalidPathPage, true).isFailure mustBe true
+    }
+
+    "return unchanged data when removing an answer along an invalid path" in {
+      val invalidPathPage = new QuestionPage[Boolean] {
+        override def path: JsPath = __ \ "cyMinusOneYesNo" \ "nested"
+      }
+
+      val answers = emptyUserAnswers.set(CYMinusOneYesNoPage, true).success.value
+      val result  = answers.remove(invalidPathPage).success.value
+      result.data mustBe answers.data
+    }
+
   }
 
 }

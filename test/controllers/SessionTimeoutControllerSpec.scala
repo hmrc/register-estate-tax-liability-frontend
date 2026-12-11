@@ -18,10 +18,13 @@ package controllers
 
 import base.SpecBase
 import config.FrontendAppConfig
+import ch.qos.logback.classic.{Level, Logger as LogbackLogger}
+import org.slf4j.LoggerFactory
 import play.api.Configuration
 import play.api.mvc.{AnyContent, MessagesControllerComponents, Request}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
+import uk.gov.hmrc.http.SessionKeys
 
 import java.net.URLEncoder
 
@@ -54,6 +57,7 @@ class SessionTimeoutControllerSpec extends SpecBase {
         redirectLocation(res).value mustEqual expectedUrl
       }
     }
+
   }
 
 }

@@ -28,7 +28,7 @@ import pages.CYMinusThreeYesNoPage
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.SessionRepository
 import uk.gov.hmrc.play.language.LanguageUtils
 import views.html.CYMinusThreeYesNoView
@@ -68,7 +68,7 @@ class CYMinusThreeLiabilityControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(formWithArgs, taxYear, NormalMode)(request, messages).toString
+        view(formWithArgs, taxYear, NormalMode)(using request, messages).toString
 
       application.stop()
     }
@@ -90,7 +90,7 @@ class CYMinusThreeLiabilityControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(formWithArgs.fill(true), taxYear, NormalMode)(request, messages).toString
+        view(formWithArgs.fill(true), taxYear, NormalMode)(using request, messages).toString
 
       application.stop()
     }
@@ -99,7 +99,7 @@ class CYMinusThreeLiabilityControllerSpec extends SpecBase {
 
       val mockPlaybackRepository = Mockito.mock(classOf[SessionRepository])
 
-      when(mockPlaybackRepository.set(any())) thenReturn Future.successful(true)
+      when(mockPlaybackRepository.set(any())).thenReturn(Future.successful(true))
 
       val application =
         applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -138,7 +138,7 @@ class CYMinusThreeLiabilityControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, taxYear, NormalMode)(request, messages).toString
+        view(boundForm, taxYear, NormalMode)(using request, messages).toString
 
       application.stop()
     }

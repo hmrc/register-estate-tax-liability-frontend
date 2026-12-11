@@ -41,13 +41,14 @@ class DataRetrievalActionSpec extends SpecBase with ScalaFutures {
       "set userAnswers to 'None' in the request" in {
 
         val sessionRepository = Mockito.mock(classOf[SessionRepository])
-        when(sessionRepository.get("id")) thenReturn Future(None)
+        when(sessionRepository.get("id")).thenReturn(Future(None))
         val action            = new Harness(sessionRepository)
 
-        val futureResult = action.callTransform(new IdentifierRequest(fakeRequest, "id", AffinityGroup.Organisation))
+        val futureResult =
+          action.callTransform(new IdentifierRequest(fakeRequest, "id", AffinityGroup.Organisation))
 
         whenReady(futureResult) { result =>
-          result.userAnswers.isEmpty mustBe true
+          result.userAnswers.isEmpty.mustBe(true)
         }
       }
     }
@@ -57,10 +58,11 @@ class DataRetrievalActionSpec extends SpecBase with ScalaFutures {
       "build a userAnswers object and add it to the request" in {
 
         val sessionRepository = Mockito.mock(classOf[SessionRepository])
-        when(sessionRepository.get("id")) thenReturn Future(Some(new UserAnswers("id")))
+        when(sessionRepository.get("id")).thenReturn(Future(Some(new UserAnswers("id"))))
         val action            = new Harness(sessionRepository)
 
-        val futureResult = action.callTransform(new IdentifierRequest(fakeRequest, "id", AffinityGroup.Organisation))
+        val futureResult =
+          action.callTransform(new IdentifierRequest(fakeRequest, "id", AffinityGroup.Organisation))
 
         whenReady(futureResult) { result =>
           result.userAnswers.isDefined mustBe true

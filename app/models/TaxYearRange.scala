@@ -25,15 +25,15 @@ class TaxYearRange @Inject() (languageUtils: LanguageUtils) {
 
   private def taxYearYear(taxYear: TaxYear) = uk.gov.hmrc.time.TaxYear.current.back(taxYear.year)
 
-  def startYear(taxYear: TaxYear)(implicit messages: Messages): String =
+  def startYear(taxYear: TaxYear)(using messages: Messages): String =
     languageUtils.Dates.formatDate(taxYearYear(taxYear).starts)
 
-  def endYear(taxYear: TaxYear)(implicit messages: Messages): String =
+  def endYear(taxYear: TaxYear)(using messages: Messages): String =
     languageUtils.Dates.formatDate(taxYearYear(taxYear).finishes)
 
   def yearAtStart(taxYear: TaxYear): String = taxYearYear(taxYear).startYear.toString
 
-  def toRange(taxYear: TaxYear)(implicit messages: Messages): String =
+  def toRange(taxYear: TaxYear)(using messages: Messages): String =
     messages("taxYearToRange", startYear(taxYear), endYear(taxYear))
 
 }

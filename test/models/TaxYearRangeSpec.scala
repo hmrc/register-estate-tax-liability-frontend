@@ -45,12 +45,12 @@ class TaxYearRangeSpec extends SpecBase with BeforeAndAfterEach {
           val yearEnd        = yearStart + 1
 
           "English" in {
-            val result = taxYearRange.toRange(taxYear)(messages("en"))
+            val result = taxYearRange.toRange(taxYear)(using messages("en"))
             result mustEqual s"6 April $yearStart to 5 April $yearEnd"
           }
 
           "Welsh" in {
-            val result = taxYearRange.toRange(taxYear)(messages("cy"))
+            val result = taxYearRange.toRange(taxYear)(using messages("cy"))
             result mustEqual s"6 Ebrill $yearStart i 5 Ebrill $yearEnd"
           }
         }
@@ -62,12 +62,12 @@ class TaxYearRangeSpec extends SpecBase with BeforeAndAfterEach {
           val yearEnd        = yearStart + 1
 
           "English" in {
-            val result = taxYearRange.toRange(taxYear)(messages("en"))
+            val result = taxYearRange.toRange(taxYear)(using messages("en"))
             result mustEqual s"6 April $yearStart to 5 April $yearEnd"
           }
 
           "Welsh" in {
-            val result = taxYearRange.toRange(taxYear)(messages("cy"))
+            val result = taxYearRange.toRange(taxYear)(using messages("cy"))
             result mustEqual s"6 Ebrill $yearStart i 5 Ebrill $yearEnd"
           }
         }
@@ -79,12 +79,12 @@ class TaxYearRangeSpec extends SpecBase with BeforeAndAfterEach {
           val yearEnd        = yearStart + 1
 
           "English" in {
-            val result = taxYearRange.toRange(taxYear)(messages("en"))
+            val result = taxYearRange.toRange(taxYear)(using messages("en"))
             result mustEqual s"6 April $yearStart to 5 April $yearEnd"
           }
 
           "Welsh" in {
-            val result = taxYearRange.toRange(taxYear)(messages("cy"))
+            val result = taxYearRange.toRange(taxYear)(using messages("cy"))
             result mustEqual s"6 Ebrill $yearStart i 5 Ebrill $yearEnd"
           }
         }
@@ -96,13 +96,13 @@ class TaxYearRangeSpec extends SpecBase with BeforeAndAfterEach {
           val yearEnd        = yearStart + 1
 
           "English" in {
-            val result = taxYearRange.toRange(taxYear)(messages("en"))
-            result mustEqual s"6 April $yearStart to 5 April $yearEnd"
+            val result = taxYearRange.toRange(taxYear)(using messages("en"))
+            result.mustEqual(s"6 April $yearStart to 5 April $yearEnd")
           }
 
           "Welsh" in {
-            val result = taxYearRange.toRange(taxYear)(messages("cy"))
-            result mustEqual s"6 Ebrill $yearStart i 5 Ebrill $yearEnd"
+            val result = taxYearRange.toRange(taxYear)(using messages("cy"))
+            result.mustEqual(s"6 Ebrill $yearStart i 5 Ebrill $yearEnd")
           }
         }
       }

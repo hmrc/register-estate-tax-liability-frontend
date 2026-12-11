@@ -25,10 +25,11 @@ import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import org.mockito.Mockito
 import pages.CYMinusFourYesNoPage
+import play.api.data.Form
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.SessionRepository
 import uk.gov.hmrc.play.language.LanguageUtils
 import views.html.CYMinusFourYesNoView
@@ -41,7 +42,7 @@ class CYMinusFourLiabilityControllerSpec extends SpecBase {
 
   val formProvider = new YesNoFormProviderWithArguments()
 
-  def form(arguments: Seq[Any]) = formProvider.withPrefix("cyMinusFourYesNo.liability", arguments)
+  def form(arguments: Seq[Any]): Form[Boolean] = formProvider.withPrefix("cyMinusFourYesNo.liability", arguments)
 
   val languageUtils: LanguageUtils = injector.instanceOf[LanguageUtils]
   val taxYearStart: String         = new TaxYearRange(languageUtils).startYear(CYMinus4TaxYear)
@@ -49,7 +50,8 @@ class CYMinusFourLiabilityControllerSpec extends SpecBase {
 
   val taxYear: String = s"$taxYearStart to $taxYearEnd"
 
-  lazy val cyMinusFourLiabilityControllerRoute = routes.CYMinusFourLiabilityController.onPageLoad(NormalMode).url
+  lazy val cyMinusFourLiabilityControllerRoute: String =
+    routes.CYMinusFourLiabilityController.onPageLoad(NormalMode).url
 
   "CYMinusFourLiability Controller" must {
 
@@ -68,7 +70,7 @@ class CYMinusFourLiabilityControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(formWithArgs, taxYear, NormalMode)(request, messages).toString
+        view(formWithArgs, taxYear, NormalMode)(using request, messages).toString
 
       application.stop()
     }
@@ -90,7 +92,7 @@ class CYMinusFourLiabilityControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(formWithArgs.fill(true), taxYear, NormalMode)(request, messages).toString
+        view(formWithArgs.fill(true), taxYear, NormalMode)(using request, messages).toString
 
       application.stop()
     }
@@ -99,7 +101,7 @@ class CYMinusFourLiabilityControllerSpec extends SpecBase {
 
       val mockPlaybackRepository = Mockito.mock(classOf[SessionRepository])
 
-      when(mockPlaybackRepository.set(any())) thenReturn Future.successful(true)
+      when(mockPlaybackRepository.set(any())).thenReturn(Future.successful(true))
 
       val application =
         applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -138,7 +140,7 @@ class CYMinusFourLiabilityControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, taxYear, NormalMode)(request, messages).toString
+        view(boundForm, taxYear, NormalMode)(using request, messages).toString
 
       application.stop()
     }

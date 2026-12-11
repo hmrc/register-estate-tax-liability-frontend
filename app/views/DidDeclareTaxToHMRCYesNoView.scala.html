@@ -14,7 +14,8 @@
  * limitations under the License.
  *@
 
-@import controllers.routes._
+@import controllers.routes.*
+@import controllers.*
 @import models.TaxYear
 @import views.html.components.{Heading, ErrorSummary, InputYesNo, SubmitButton}
 
@@ -27,14 +28,14 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_], taxYear: TaxYear, toRange: String, mode: Mode)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], taxYear: TaxYear, toRange: String, mode: Mode)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("didDeclareToHMRCYesNo.title", toRange)}",
     showBackLink = true
 ) {
 
-    @formHelper(action = DidDeclareTaxToHMRCController.onSubmit(mode, taxYear), Symbol("autoComplete") -> "off") {
+    @formHelper(action = controllers.routes.DidDeclareTaxToHMRCController.onSubmit(mode, taxYear), Symbol("autoComplete") -> "off") {
 
         @errorSummary(form.errors)
 

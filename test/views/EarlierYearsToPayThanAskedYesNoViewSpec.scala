@@ -33,13 +33,22 @@ class EarlierYearsToPayThanAskedYesNoViewSpec extends ViewBehaviours {
     val view = viewFor[EarlierYearsToPayThanAskedYesNoView](Some(emptyUserAnswers))
 
     def applyView(): HtmlFormat.Appendable =
-      view.apply(taxYear, NormalMode, submitRoute)(fakeRequest, messages)
+      view.apply(taxYear, NormalMode, submitRoute)(using fakeRequest, messages)
 
     behave like dynamicTitlePage(applyView(), messageKeyPrefix, taxYear)
 
     behave like pageWithBackLink(applyView())
 
     behave like pageWithASubmitButton(applyView())
+
+    "cover generated Twirl methods (render, f, ref)" in {
+      val expectedHtml = applyView()
+
+      view.render(taxYear, NormalMode, submitRoute, fakeRequest, messages) mustBe expectedHtml
+      view.f(taxYear, NormalMode, submitRoute)(fakeRequest, messages)      mustBe expectedHtml
+      view.ref                                                             mustBe view
+    }
+
   }
 
 }

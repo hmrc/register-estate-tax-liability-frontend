@@ -40,10 +40,10 @@ class IndexController @Inject() (
   actions: Actions,
   repository: SessionRepository,
   errorHandler: ErrorHandler
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
-  private def startNewSession(dateOfDeath: LocalDate)(implicit request: OptionalDataRequest[AnyContent]) = for {
+  private def startNewSession(dateOfDeath: LocalDate)(using request: OptionalDataRequest[AnyContent]) = for {
     _          <- repository.resetCache(request.internalId)
     newSession <- Future.fromTry {
                     UserAnswers
@@ -73,7 +73,7 @@ class IndexController @Inject() (
     }
   }
 
-  private def redirect()(implicit request: OptionalDataRequest[AnyContent]): Future[Result] =
+  private def redirect()(using request: OptionalDataRequest[AnyContent]): Future[Result] =
     taxLiabilityService.getFirstYearOfTaxLiability().flatMap { taxLiabilityYear =>
       val currentYear = TaxYear.current.startYear
       val startYear   = taxLiabilityYear.firstYearAvailable.startYear

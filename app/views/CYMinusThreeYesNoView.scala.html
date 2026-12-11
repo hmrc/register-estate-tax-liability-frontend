@@ -14,7 +14,8 @@
  * limitations under the License.
  *@
 
-@import controllers.routes._
+@import controllers.routes.*
+@import controllers.*
 @import views.html.components.{Heading, ErrorSummary, InputYesNo, SubmitButton}
 
 @this(
@@ -26,14 +27,14 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_], taxYear: String, mode: Mode)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], taxYear: String, mode: Mode)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("cyMinusThreeYesNo.liability.title", taxYear)}",
     showBackLink = true
 ) {
 
-    @formHelper(action = CYMinusThreeLiabilityController.onSubmit(mode), Symbol("autoComplete") -> "off") {
+    @formHelper(action = controllers.routes.CYMinusThreeLiabilityController.onSubmit(mode), Symbol("autoComplete") -> "off") {
 
         @errorSummary(form.errors)
 

@@ -50,7 +50,7 @@ case object CYMinus1TaxYear extends TaxYear {
 
 object TaxYear {
 
-  implicit val jsLiteral: JavascriptLiteral[TaxYear] = new JavascriptLiteral[TaxYear] {
+  given jsLiteral: JavascriptLiteral[TaxYear] = new JavascriptLiteral[TaxYear] {
     override def to(value: TaxYear): String = value.toString
   }
 

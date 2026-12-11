@@ -18,7 +18,7 @@ package config
 
 import com.google.inject.AbstractModule
 import config.annotations.TaxLiability
-import controllers.actions._
+import controllers.actions.*
 import navigation.{Navigator, TaxLiabilityNavigator}
 import repositories.{DefaultSessionRepository, SessionRepository}
 

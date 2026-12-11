@@ -30,7 +30,7 @@ import uk.gov.hmrc.time.TaxYear
 
 import scala.concurrent.{ExecutionContext, Future}
 
-class TaxLiabilityService @Inject() (estatesConnector: EstatesConnector, localDateService: LocalDateService)(implicit
+class TaxLiabilityService @Inject() (estatesConnector: EstatesConnector, localDateService: LocalDateService)(using
   ec: ExecutionContext
 ) {
 
@@ -45,7 +45,7 @@ class TaxLiabilityService @Inject() (estatesConnector: EstatesConnector, localDa
 
   private val decemberDeadline = LocalDate.of(TaxYear.current.starts.getYear, DEADLINE_MONTH, DEADLINE_DAY)
 
-  def getFirstYearOfTaxLiability()(implicit hc: HeaderCarrier): Future[TaxLiabilityYear] = {
+  def getFirstYearOfTaxLiability()(using hc: HeaderCarrier): Future[TaxLiabilityYear] = {
 
     val today = localDateService.now
 
@@ -69,7 +69,7 @@ class TaxLiabilityService @Inject() (estatesConnector: EstatesConnector, localDa
     }
   }
 
-  def getTaxYearOfDeath()(implicit hc: HeaderCarrier): Future[TaxYear] =
+  def getTaxYearOfDeath()(using hc: HeaderCarrier): Future[TaxYear] =
     dateOfDeath().map { dateOfDeath =>
       val beforeApril           = dateOfDeath.getMonthValue < APRIL
       val between1stAnd5thApril = dateOfDeath.getMonthValue == APRIL && dateOfDeath.getDayOfMonth < TAX_YEAR_START_DAY
@@ -81,7 +81,7 @@ class TaxLiabilityService @Inject() (estatesConnector: EstatesConnector, localDa
       }
     }
 
-  def dateOfDeath()(implicit hc: HeaderCarrier): Future[LocalDate] = estatesConnector.getDateOfDeath()
+  def dateOfDeath()(using hc: HeaderCarrier): Future[LocalDate] = estatesConnector.getDateOfDeath()
 
   def evaluateTaxYears(userAnswers: UserAnswers): List[YearReturnType] = {
 
@@ -95,7 +95,7 @@ class TaxLiabilityService @Inject() (estatesConnector: EstatesConnector, localDa
     yearsDeclared.toList
   }
 
-  def submitTaxLiability(userAnswers: UserAnswers)(implicit hc: HeaderCarrier): Future[HttpResponse] =
+  def submitTaxLiability(userAnswers: UserAnswers)(using hc: HeaderCarrier): Future[HttpResponse] =
     evaluateTaxYears(userAnswers) match {
       case Nil   =>
         estatesConnector.resetTaxLiability()

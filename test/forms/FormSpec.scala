@@ -19,12 +19,12 @@ package forms
 import org.scalatest.OptionValues
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatest.matchers.must.Matchers
-import org.scalatest.matchers.should.Matchers.convertToAnyShouldWrapper
+import org.scalatest.matchers.should.Matchers.*
 import play.api.data.{Form, FormError}
 
 trait FormSpec extends AnyWordSpec with OptionValues with Matchers {
 
-  def checkForError(form: Form[_], data: Map[String, String], expectedErrors: Seq[FormError]) =
+  def checkForError(form: Form[?], data: Map[String, String], expectedErrors: Seq[FormError]) =
 
     form
       .bind(data)
