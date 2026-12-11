@@ -300,4 +300,24 @@ class DateMappingsSpec
       filledForm("value.year").value.value mustEqual date.getYear.toString
     }
 
+  "LocalDateFormatter without arguments" - {
+
+    val formatter = new LocalDateFormatter(
+      invalidKey = "error.invalid",
+      allRequiredKey = "error.required.all",
+      twoRequiredKey = "error.required.two",
+      requiredKey = "error.required"
+    )
+
+    "bind a valid date" in {
+      val data = Map("value.day" -> "1", "value.month" -> "2", "value.year" -> "2020")
+      formatter.bind("value", data) mustBe Right(LocalDate.of(2020, 2, 1))
+    }
+
+    "fail to bind an impossible date with no arguments in the error" in {
+      val data = Map("value.day" -> "31", "value.month" -> "2", "value.year" -> "2020")
+      formatter.bind("value", data) mustBe Left(Seq(FormError("value", "error.invalid", Seq.empty)))
+    }
+  }
+
 }

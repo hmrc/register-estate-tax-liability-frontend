@@ -7,6 +7,8 @@
 
     <logger name="org.apache" level="INFO"/>
     <logger name="org.mongodb" level="INFO"/>
+    <logger name="org.eclipse" level="INFO"/>
+    <logger name="play.api" level="INFO"/>
 
     <root level="DEBUG">
         <appender-ref ref="CONSOLE"/>

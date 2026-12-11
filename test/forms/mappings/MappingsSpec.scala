@@ -115,6 +115,52 @@ class MappingsSpec extends AnyWordSpec with Matchers with OptionValues with Mapp
     }
   }
 
+  "booleanWithArgs" must {
+
+    val args = Seq("6 April 2019", "5 April 2020")
+
+    val testForm: Form[Boolean] =
+      Form(
+        "value" -> booleanWithArgs(args = args)
+      )
+
+    "bind true" in {
+      val result = testForm.bind(Map("value" -> "true"))
+      result.get mustEqual true
+    }
+
+    "bind false" in {
+      val result = testForm.bind(Map("value" -> "false"))
+      result.get mustEqual false
+    }
+
+    "not bind a non-boolean" in {
+      val result = testForm.bind(Map("value" -> "not a boolean"))
+      result.errors must contain(FormError("value", "error.boolean", args))
+    }
+
+    "not bind an empty value" in {
+      val result = testForm.bind(Map("value" -> ""))
+      result.errors must contain(FormError("value", "error.required", args))
+    }
+
+    "not bind an empty map" in {
+      val result = testForm.bind(Map.empty[String, String])
+      result.errors must contain(FormError("value", "error.required", args))
+    }
+
+    "return custom error messages" in {
+      val form = Form("value" -> booleanWithArgs("custom.required", "custom.invalid", args))
+      form.bind(Map("value" -> "")).errors      must contain(FormError("value", "custom.required", args))
+      form.bind(Map("value" -> "maybe")).errors must contain(FormError("value", "custom.invalid", args))
+    }
+
+    "unbind" in {
+      val result = testForm.fill(false)
+      result.apply("value").value.value mustEqual "false"
+    }
+  }
+
   "int" must {
 
     val testForm: Form[Int] =
